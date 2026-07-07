@@ -1,0 +1,154 @@
+{
+  "name": "marketing review",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "marketing-ai",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        -208
+      ],
+      "id": "98ec3d40-277b-4c0b-b792-59062bbf01e6",
+      "name": "Webhook",
+      "webhookId": "4256d95e-f309-4ae6-af4c-bd8245df4ac9"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aefd39d2-11e5-4c6f-82f1-96a98c1ee7cc",
+              "name": "business",
+              "value": "={{$json.body.business}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        -224
+      ],
+      "id": "f3fe6475-93d9-4986-807e-9de2cc09a125",
+      "name": "Business Info"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a financial advisor .\n\nBusiness:\n{{$json.business}}\n\nGenerate:\n1. finance report \n2. Instagram reel support \n3. Advertisement decisions\n4. Customer revenue generation\n5. Growth strategy\n\nKeep response concise and practical.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        336,
+        -224
+      ],
+      "id": "ec9f4e2a-bb21-4593-a2e8-aa1e3c11878d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -32
+      ],
+      "id": "421c61ac-0e63-4438-88cb-9894d1959a88",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "1LVQlH6Cbl6CChS9",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        736,
+        -224
+      ],
+      "id": "734f24b5-b546-4022-908a-7d673b5aca3f",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Business Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Info": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a1eb489d-f416-4a7a-bb9c-54cf00b6a592",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "004e2066df94071b4ff57a2bb6f357dc930921c6daddc1c6b358ce404587240a"
+  },
+  "nodeGroups": [],
+  "id": "hpM6Tdq0QM6iMZE6",
+  "tags": []
+}
