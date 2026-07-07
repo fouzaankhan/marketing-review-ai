@@ -51,10 +51,8 @@ Respond to Webhook
 4. Configure your Groq API credentials.
 5. Execute the workflow.
 
-## Screenshot
+## Workflow Overview
 
-> Add `screenshots/workflow.png` here after uploading it to the repository.
+The workflow accepts business information via a webhook, processes it with an AI Agent powered by Groq, and returns actionable marketing feedback.
 
-## License
-
-MIT
+![AI Marketing Review Workflow](screenshots/workflow.png)
